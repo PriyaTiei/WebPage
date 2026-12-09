@@ -1,0 +1,218 @@
+.finale-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* WebGL Orbit Field Backdrop */
+.finale-three-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.finale-three-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Intact TNGA Hybrid Engine Stack */
+.finale-engine-viewport {
+  position: relative;
+  z-index: 5;
+  width: clamp(240px, 29vw, 380px);
+  aspect-ratio: 1006 / 1000;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.finale-engine-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 28px 34px rgba(17, 19, 22, 0.18));
+}
+
+.finale-engine-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.finale-ignition-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  margin-top: -120px;
+  margin-left: -120px;
+  border-radius: 50%;
+  border: 2px solid #0076b7;
+  box-shadow: 0 0 28px rgba(231, 134, 43, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Road Horizon Datum */
+.finale-road-horizon {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 18%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 118, 183, 0.35) 25%,
+    rgba(231, 134, 43, 0.4) 65%,
+    transparent 100%
+  );
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Speed Lines */
+.finale-aero-wake {
+  position: absolute;
+  left: -12%;
+  bottom: 24%;
+  width: 340px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transform-origin: right center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.wake-line {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.wake-blue {
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 118, 183, 0.72));
+}
+
+.wake-amber {
+  width: 78%;
+  margin-left: 12%;
+  background: linear-gradient(90deg, transparent, rgba(231, 134, 43, 0.78));
+}
+
+.wake-soft {
+  width: 60%;
+  margin-left: 24%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.52));
+}
+
+/* Photorealistic Innova Hycross Car Container */
+.finale-car-rig {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  width: clamp(290px, 34vw, 470px);
+  aspect-ratio: 1159 / 457;
+  margin-left: calc(clamp(290px, 34vw, 470px) * -0.5);
+  transform-origin: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.finale-car-body {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(17, 19, 22, 0.2));
+}
+
+.finale-car-wheel {
+  position: absolute;
+  width: 11.2%;
+  aspect-ratio: 1;
+  top: 79.87%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.finale-car-wheel.wheel-rear {
+  left: 19.67%;
+}
+
+.finale-car-wheel.wheel-front {
+  left: 81.79%;
+}
+
+.finale-headlight-beam {
+  position: absolute;
+  top: 48%;
+  left: 96%;
+  width: 180px;
+  height: 46px;
+  transform-origin: left center;
+  clip-path: polygon(0% 34%, 100% 0%, 100% 100%, 0% 66%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(56, 189, 248, 0.34) 48%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Centered Completion Card */
+.finale-complete-card {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  opacity: 0;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+.finale-complete-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(28px, 2.7vw, 38px);
+  line-height: 1.08;
+  background: linear-gradient(112deg, #0076b7 0%, #e7862b 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.1em;
+}

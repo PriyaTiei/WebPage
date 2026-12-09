@@ -1,0 +1,319 @@
+.film-section {
+  position: relative;
+  z-index: 16;
+  scroll-margin-top: 72px;
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  border-top: 1px solid #dfe3e9;
+  height: calc(100vh - 72px);
+  min-height: 520px;
+  max-height: 920px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.film-shell {
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: clamp(16px, 2.2vh, 26px) clamp(20px, 4vw, 56px) clamp(22px, 3vh, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vh, 20px);
+}
+
+/* Compact Single-Baseline Header Bar */
+.film-header-bar {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: clamp(10px, 1.4vh, 14px);
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.film-header-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+}
+
+.film-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--brand-blue);
+  white-space: nowrap;
+}
+
+.film-header-sep {
+  width: 1px;
+  height: 16px;
+  background-color: #d1d5db;
+  align-self: center;
+}
+
+.film-headline {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #0e243d;
+}
+
+.film-headline-roman {
+  font-weight: 400;
+  font-style: normal;
+  color: #004e82;
+}
+
+.film-headline-italic {
+  display: inline-block;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--brand-blue);
+  background: linear-gradient(112deg, #0076b7 0%, #1d86c2 38%, #e7862b 84%, #d96b16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.14em;
+}
+
+.film-header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.film-action-pill {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #111316;
+  background-color: #111316;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  transition:
+    background-color 220ms var(--ease-architectural),
+    border-color 220ms var(--ease-architectural),
+    color 220ms var(--ease-architectural);
+}
+
+.film-action-pill:hover {
+  background-color: var(--brand-blue);
+  border-color: var(--brand-blue);
+}
+
+.film-action-pill.is-exit {
+  background-color: #f4f6f9;
+  border-color: #cfd5dd;
+  color: #111316;
+}
+
+.film-action-pill.is-exit:hover {
+  background-color: #111316;
+  border-color: #111316;
+  color: #ffffff;
+}
+
+.film-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+}
+
+.film-yt-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  color: #4b5563;
+  padding: 6px 2px;
+  transition: color 200ms var(--ease-architectural);
+}
+
+.film-yt-link:hover {
+  color: var(--brand-blue);
+}
+
+/* Full-Bleed Aligned Light Matte Container — Zero Side Waste */
+.film-frame-outer {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: clamp(6px, 0.7vw, 10px);
+  background-color: #f6f7f9;
+  border: 1px solid #dfe3e9;
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(17, 19, 22, 0.08);
+  display: flex;
+}
+
+.film-stage-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #e6e9ef;
+  outline: none;
+}
+
+.film-stage-screen:not(.is-playing) {
+  cursor: pointer;
+}
+
+.film-stage-screen.is-playing {
+  background-color: #080b10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.film-poster-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  display: block;
+  transition: transform 800ms var(--ease-architectural);
+}
+
+.film-stage-screen:not(.is-playing):hover .film-poster-photo {
+  transform: scale(1.03);
+}
+
+.film-poster-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(17, 19, 22, 0.06) 30%,
+    rgba(17, 19, 22, 0.28) 100%
+  );
+  pointer-events: none;
+}
+
+/* Central Rotating Architectural Glass Play Dial */
+.film-dial-trigger {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.film-dial-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 900ms var(--ease-architectural);
+}
+
+.film-stage-screen:not(.is-playing):hover .film-dial-orbit {
+  transform: rotate(90deg) scale(1.08);
+}
+
+.film-dial-core {
+  position: relative;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #111316;
+  box-shadow: 0 18px 44px rgba(17, 19, 22, 0.26);
+  transition:
+    background-color 260ms var(--ease-architectural),
+    color 260ms var(--ease-architectural),
+    transform 320ms var(--ease-architectural);
+}
+
+.film-dial-core svg {
+  transform: translateX(1.5px);
+}
+
+.film-stage-screen:not(.is-playing):hover .film-dial-core {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  transform: scale(1.07);
+}
+
+/* YouTube Player Fills Full Crisp Stage Cleanly */
+.film-youtube-embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .film-section {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .film-shell {
+    padding: 36px clamp(20px, 4vw, 40px) 48px;
+  }
+
+  .film-frame-outer {
+    flex: none;
+  }
+
+  .film-stage-screen {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .film-header-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .film-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .film-dial-trigger {
+    width: 84px;
+    height: 84px;
+  }
+
+  .film-dial-core {
+    width: 58px;
+    height: 58px;
+  }
+}

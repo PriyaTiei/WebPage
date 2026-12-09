@@ -1,0 +1,56 @@
+:root {
+  --font-sans: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Crisp Architectural Surfaces */
+  --bg-page: #f7f8fa;
+  --surface-header: #ffffff;
+  --surface-stone: #efefef;
+
+  /* Strong Ink Contrast */
+  --ink-primary: #111316;
+  --ink-secondary: #4b5563;
+
+  /* Extracted TIEI Brand Tokens */
+  --brand-blue: #0076b7;
+  --brand-amber: #e7862b;
+
+  /* Clean Structural Rules */
+  --border-header: #e2e5e9;
+  --border-header-scrolled: #cfd5dd;
+  --border-divider: #d1d5db;
+
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
